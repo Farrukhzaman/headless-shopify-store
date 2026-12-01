@@ -17,4 +17,8 @@ const nextConfig: NextConfig = {
   },
 };
 
+module.exports = {
+  allowedDevOrigins: ['192.168.100.192'],
+}
+
 export default nextConfig;
