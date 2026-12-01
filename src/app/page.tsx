@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getAllProducts } from '@/lib/queries'
+import AISearchBar from './components/AISearchBar';
 
 export default async function StoreHomePage() {
   const products = await getAllProducts();
@@ -18,6 +19,13 @@ export default async function StoreHomePage() {
           Powered by Shopify Storefront API and Next.js for instant page loads and custom shopping experiences.
         </p>
       </section>
+
+              <p className="text-neutral-400 max-w-xl mx-auto text-lg">
+          Powered by Shopify Storefront API and Next.js for instant page loads and custom shopping experiences.
+        </p>
+        <AISearchBar />
+
+
 
       {/* Product Grid */}
       <section className="max-w-6xl mx-auto py-16 px-6">

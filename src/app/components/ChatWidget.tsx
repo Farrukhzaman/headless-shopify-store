@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 
 interface Message {
   role: 'user' | 'ai'
@@ -17,6 +18,27 @@ export default function ChatWidget() {
       text: 'Hi! 👋 I am your AI Shopping Assistant. Ask me about our products, prices, or recommendations!',
     },
   ])
+
+  // AI ke text mein /products/slug ko clickable Next.js Link banane ka function
+  function renderMessageWithLinks(text: string) {
+    const parts = text.split(/(\/products\/[a-zA-Z0-9-_]+)/g)
+
+    return parts.map((part, index) => {
+      if (part.startsWith('/products/')) {
+        return (
+          <Link
+            key={index}
+            href={part}
+            onClick={() => setIsOpen(false)}
+            className="inline-block my-1 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-400 font-semibold underline hover:bg-amber-500 hover:text-neutral-950 transition"
+          >
+            View Product →
+          </Link>
+        )
+      }
+      return <span key={index}>{part}</span>
+    })
+  }
 
   async function sendMessage(e: React.FormEvent) {
     e.preventDefault()
@@ -68,13 +90,13 @@ export default function ChatWidget() {
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`p-3 rounded-xl max-w-[85%] leading-relaxed ${
+                className={`p-3 rounded-xl max-w-[85%] leading-relaxed whitespace-pre-line ${
                   msg.role === 'user'
                     ? 'bg-amber-500 text-neutral-950 ml-auto font-medium'
                     : 'bg-neutral-800 text-neutral-200'
                 }`}
               >
-                {msg.text}
+                {msg.role === 'ai' ? renderMessageWithLinks(msg.text) : msg.text}
               </div>
             ))}
             {loading && (
