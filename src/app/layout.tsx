@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ChatWidget from './components/ChatWidget'
 
 export const metadata: Metadata = {
   title: 'Grains & Wheats | Headless Shopify Store',
-  description: 'Sub-second headless e-commerce built with Next.js & Shopify Storefront API',
+  description: 'Sub-second headless e-commerce with AI Shopping Assistant',
 }
 
 export default function RootLayout({
@@ -19,6 +20,7 @@ export default function RootLayout({
         <Navbar />
         <div className="flex-grow">{children}</div>
         <Footer />
+        <ChatWidget />
       </body>
     </html>
   )
